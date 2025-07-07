@@ -80,6 +80,52 @@ cm = confusion_matrix(y_test, y_pred)
 ```
 
 ## Visualization
+```python
+from matplotlib.colors import ListedColormap
+
+# Visualize the Training set results
+plt.figure(figsize=(10, 7))
+X_set, y_set = X_train, y_train
+# Create a meshgrid to plot the decision boundary
+# min/max for features, with a small step (0.01) to create many points for smooth boundary
+X1, X2 = np.meshgrid(np.arange(start=X_set[:, 0].min() - 1, stop=X_set[:, 0].max() + 1, step=0.01),
+                     np.arange(start=X_set[:, 1].min() - 1, stop=X_set[:, 1].max() + 1, step=0.01))
+# Predict on the meshgrid points to get decision regions
+plt.contourf(X1, X2, classifier.predict(np.array([X1.ravel(), X2.ravel()]).T).reshape(X1.shape),
+             alpha=0.75, cmap=ListedColormap(('red', 'green')))
+plt.xlim(X1.min(), X1.max())
+plt.ylim(X2.min(), X2.max())
+# Plot the actual data points from the training set
+for i, j in enumerate(np.unique(y_set)):
+    plt.scatter(X_set[y_set == j, 0], X_set[y_set == j, 1],
+                c=ListedColormap(('red', 'green'))(i), label=j, edgecolors='black', s=50) # Added edgecolors and size
+plt.title('Logistic Regression (Training set)')
+plt.xlabel('Age (Scaled)')
+plt.ylabel('Estimated Salary (Scaled)')
+plt.legend()
+plt.show()
+
+# Visualize the Test set results
+plt.figure(figsize=(10, 7))
+X_set, y_set = X_test, y_test
+# Create a meshgrid to plot the decision boundary
+X1, X2 = np.meshgrid(np.arange(start=X_set[:, 0].min() - 1, stop=X_set[:, 0].max() + 1, step=0.01),
+                     np.arange(start=X_set[:, 1].min() - 1, stop=X_set[:, 1].max() + 1, step=0.01))
+# Predict on the meshgrid points to get decision regions
+plt.contourf(X1, X2, classifier.predict(np.array([X1.ravel(), X2.ravel()]).T).reshape(X1.shape),
+             alpha=0.75, cmap=ListedColormap(('red', 'green')))
+plt.xlim(X1.min(), X1.max())
+plt.ylim(X2.min(), X2.max())
+# Plot the actual data points from the test set
+for i, j in enumerate(np.unique(y_set)):
+    plt.scatter(X_set[y_set == j, 0], X_set[y_set == j, 1],
+                c=ListedColormap(('red', 'green'))(i), label=j, edgecolors='black', s=50) # Added edgecolors and size
+plt.title('Logistic Regression (Test set)')
+plt.xlabel('Age (Scaled)')
+plt.ylabel('Estimated Salary (Scaled)')
+plt.legend()
+plt.show()
+```
 
 <p align="center">
   <img src="https://github.com/Avik-Jain/100-Days-Of-ML-Code/blob/master/Other%20Docs/training.png">
