@@ -19,35 +19,56 @@ Y = dataset.iloc[ : , 3].values
 ```
 ## Step 3: Handling the missing data
 ```python
-from sklearn.preprocessing import Imputer
-imputer = Imputer(missing_values = "NaN", strategy = "mean", axis = 0)
-imputer = imputer.fit(X[ : , 1:3])
-X[ : , 1:3] = imputer.transform(X[ : , 1:3])
+from sklearn.impute import SimpleImputer
+# replacing the missing values with mean
+imputer = SimpleImputer(missing_values=np.nan, strategy='mean')
+X[ : , 1:3] = imputer.fit_transform(X[ : , 1:3])
 ```
 ## Step 4: Encoding categorical data
 ```python
-from sklearn.preprocessing import LabelEncoder, OneHotEncoder
-labelencoder_X = LabelEncoder()
-X[ : , 0] = labelencoder_X.fit_transform(X[ : , 0])
+# LabelEncoder for target variable
+from sklearn.preprocessing import LabelEncoder
+le = LabelEncoder()
+df['Purchased_en'] = le.fit_transform(Y) #creating a new column to store the encoded value
 ```
 ### Creating a dummy variable
 ```python
-onehotencoder = OneHotEncoder(categorical_features = [0])
-X = onehotencoder.fit_transform(X).toarray()
-labelencoder_Y = LabelEncoder()
-Y =  labelencoder_Y.fit_transform(Y)
+# OneHotEncoder for the fatures variable
+    # - Encoding with Pandas
+    # - Encoding with Scikit Learn
+
+Country_en_pandas = pd.get_dummies(df['Country'])
+Country_en_pandas_dataset = pd.concat([df,Country_en_pandas], axis=1)
+
+from sklearn.preprocessing import OneHotEncoder
+from sklearn.compose import ColumnTransformer
+
+# ct = ColumnTransformer(transformers=[()] ,remainder='')
+ct = ColumnTransformer(transformers=[('encoder', OneHotEncoder(), [0])] ,remainder='passthrough')
+
+ohe = OneHotEncoder()
+
+# combining the encoded data with the dataset
+df_transformed = ct.fit_transform(df)
+
+df_transformed
+# since scikit learn transforms the dataset into NumPy array so it excludes the header row, we need to add it manually
+df_header = ct.get_feature_names_out()
+
+# converting it to pandas dataframe
+df_encoded = pd.DataFrame(df_transformed, columns=df_header)
 ```
 ## Step 5: Splitting the datasets into training sets and Test sets 
 ```python
-from sklearn.cross_validation import train_test_split
-X_train, X_test, Y_train, Y_test = train_test_split( X , Y , test_size = 0.2, random_state = 0)
+from sklearn.model_selection import train_test_split
+X_train, X_test, y_train, y_test = train_test_split(X, Y, test_size=0.2, random_state=0)
 ```
 
 ## Step 6: Feature Scaling
 ```python
 from sklearn.preprocessing import StandardScaler
-sc_X = StandardScaler()
-X_train = sc_X.fit_transform(X_train)
-X_test = sc_X.fit_transform(X_test)
+std_scl = StandardScaler()
+X_train_std_scl = std_scl.fit_transform(X_train)
+X_test_std_scl = std.transform(X_test)
 ```
 ### Done :smile:
