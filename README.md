@@ -214,7 +214,7 @@ Chapter 2 : Aggregations, Comparisions and Broadcasting
 <br>[Comparisons, Masks, and Boolean Logic](https://github.com/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/02.06-Boolean-Arrays-and-Masks.ipynb)
 
 ## Digging Deeper | NUMPY | Day 47
-Chapter 2 : Fancy Indexing, sorting arrays, Struchered Data
+Chapter 2 : Fancy Indexing, sorting arrays, Structured Data
 <br>Link to Notebook:
 <br>[Fancy Indexing](https://github.com/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/02.07-Fancy-Indexing.ipynb)
 <br>[Sorting Arrays](https://github.com/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/02.08-Sorting.ipynb)
